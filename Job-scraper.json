@@ -1,0 +1,461 @@
+{
+  "name": "Job-scraper",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 17
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -576,
+        -224
+      ],
+      "id": "e9a0e5ed-9d99-46e5-a74b-f3da06634a38",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://jsearch.p.rapidapi.com/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.query }}"
+            },
+            {
+              "name": "remote_jobs_only",
+              "value": "true"
+            },
+            {
+              "name": "num_pages",
+              "value": "6"
+            },
+            {
+              "name": "date_posted",
+              "value": "3days"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "Your_API_Key_here"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": " jsearch.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -128,
+        -224
+      ],
+      "id": "18cd20e6-56ab-40bc-b142-714c1d16a6e2",
+      "name": "HTTP Request",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -320
+      ],
+      "id": "31cb6046-f18c-42f2-a855-450757287d89",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fields": {
+          "values": [
+            {
+              "name": "Job Title",
+              "stringValue": "={{ $json.job_title }}"
+            },
+            {
+              "name": "Company",
+              "stringValue": "={{ $json.employer_name }}"
+            },
+            {
+              "name": "Score",
+              "stringValue": "={{ $json.calculated_score }}"
+            },
+            {
+              "name": "Link",
+              "stringValue": "={{ $json.job_apply_link }}"
+            },
+            {
+              "name": "Date",
+              "stringValue": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "include": "none",
+        "options": {}
+      },
+      "id": "334be993-e4b7-4fae-bab2-f204e67e12f3",
+      "name": "Format for Sheets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [
+        768,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IyeVoYWCs8LqzzCLfJoVpDTplx5wkL3g-DIDlTEU8mg",
+          "mode": "list",
+          "cachedResultName": "d365 links",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IyeVoYWCs8LqzzCLfJoVpDTplx5wkL3g-DIDlTEU8mg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IyeVoYWCs8LqzzCLfJoVpDTplx5wkL3g-DIDlTEU8mg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job Title": "={{ $json['Job Title'] }}",
+            "Company": "={{ $json.Company }}",
+            "Score": "={{ $json.Score }}",
+            "Link": "={{ $json.Link }}",
+            "Date": "={{ $json.Date }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1fbd44ab-fabc-4048-8520-09d03253d9df",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        992,
+        -320
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "orNT3caYV3cDnxfi",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.job_id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -320
+      ],
+      "id": "4547fb5d-fd91-4112-b004-e788f4973ec5",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "sendTo": "malikmaaz733@gmail.com",
+        "subject": "Error on http node",
+        "emailType": "text",
+        "message": "Error on http",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        96,
+        -128
+      ],
+      "id": "80230b42-0e41-4757-b95e-a62d80003728",
+      "name": "Send a message",
+      "webhookId": "df539980-5381-4108-9337-cdc7cfed48b1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Kh3ZGw6ncrQxLuw",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { query: \"Microsoft Dynamics 365\" } },\n  { json: { query: \"Power Platform\" } },\n  { json: { query: \"Power BI\" } },\n  { json: { query: \"D365 Developer\" } }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -352,
+        -224
+      ],
+      "id": "c6cb861c-942f-434a-8a6e-7d80a80a73d3",
+      "name": "Query loop"
+    },
+    {
+      "parameters": {
+        "jsCode": "const filteredItems = [];\n\n// 1. Define Regex Dictionaries with Point Weights\nconst criteria = {\n  positive: [\n    { regex: /(?<!not\\s)(?<!no\\s)\\b(remote|wfh|work from home|telecommute)\\b/i, weight: 10 },\n    { regex: /\\b(100% remote|fully remote|remote anywhere)\\b/i, weight: 5 },\n  ],\n  negative: [\n    { regex: /\\b(hybrid|on-site|onsite|office presence|commute)\\b/i, weight: -10 },\n    { regex: /\\b(not a remote|no remote|not remote)\\b/i, weight: -15 },\n    { regex: /\\b(clearance|polygraph|government|dod|secret|federal)\\b/i, weight: -50 }\n  ]\n};\n\nfor (const item of $input.all()) {\n  // Calculate the Score\n  const text = `${item.json.job_title || \"\"} ${item.json.job_description || \"\"}`;\n  let score = 0;\n\n  criteria.positive.forEach(rule => {\n    if (rule.regex.test(text)) score += rule.weight;\n  });\n\n  criteria.negative.forEach(rule => {\n    if (rule.regex.test(text)) score += rule.weight;\n  });\n\n  if (item.json.job_is_remote === true) score += 10;\n\n  item.json.calculated_score = score;\n\n  if (score >= 10) {\n    filteredItems.push(item);\n  }\n}\n\nreturn filteredItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -320
+      ],
+      "id": "47188d8e-f992-4218-b939-69bdf179d8f4",
+      "name": "Classifier + score generator"
+    },
+    {
+      "parameters": {
+        "content": "### Query loop sends different job title requests to the Jsearch Api to return multiple results \n",
+        "height": 272,
+        "width": 214
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -432,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "a155cf8b-3053-4bc0-a450-192da10c85ab",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "### HTTP request node fetches data in an array form from the Jsearch API ",
+        "height": 272,
+        "width": 208,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "102ee556-3060-4cf9-9351-6eaff5967e79",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "### Split out node seperates the array items into seperate items ",
+        "height": 256,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        -432
+      ],
+      "typeVersion": 1,
+      "id": "c83640d0-f7b8-42fd-a9dc-57f9884c2090",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "### Removes duplicate jobs",
+        "height": 256,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        256,
+        -432
+      ],
+      "typeVersion": 1,
+      "id": "58c9b5b5-c804-45bf-a0a3-ce27ea185782",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "### Classification according to our criteria and generates a score on which Job matches the criteria the best",
+        "height": 256,
+        "width": 256,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        -432
+      ],
+      "typeVersion": 1,
+      "id": "5ae1047b-35b8-4a3d-8fc9-31ac83fcc51f",
+      "name": "Sticky Note4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Query loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format for Sheets": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Classifier + score generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query loop": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classifier + score generator": {
+      "main": [
+        [
+          {
+            "node": "Format for Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1036ea8c-317f-4925-ba09-2666628f49cf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fcb1df3bd588abf6780619c4b0de146c0667c976c0d5d3256c4fbbc435550aa0"
+  },
+  "id": "KQQofW4yAwALSmIY",
+  "tags": []
+}
