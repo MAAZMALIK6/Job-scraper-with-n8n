@@ -126,17 +126,17 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1IyeVoYWCs8LqzzCLfJoVpDTplx5wkL3g-DIDlTEU8mg",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "d365 links",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IyeVoYWCs8LqzzCLfJoVpDTplx5wkL3g-DIDlTEU8mg/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IyeVoYWCs8LqzzCLfJoVpDTplx5wkL3g-DIDlTEU8mg/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -211,7 +211,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "orNT3caYV3cDnxfi",
+          "id": "",
           "name": "Google Sheets account"
         }
       }
@@ -233,7 +233,7 @@
     },
     {
       "parameters": {
-        "sendTo": "malikmaaz733@gmail.com",
+        "sendTo": "you@example.com",
         "subject": "Error on http node",
         "emailType": "text",
         "message": "Error on http",
@@ -250,7 +250,7 @@
       "webhookId": "df539980-5381-4108-9337-cdc7cfed48b1",
       "credentials": {
         "gmailOAuth2": {
-          "id": "5Kh3ZGw6ncrQxLuw",
+          "id": "",
           "name": "Gmail account 2"
         }
       }
